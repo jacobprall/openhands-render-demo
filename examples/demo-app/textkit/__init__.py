@@ -6,10 +6,14 @@ __all__ = ["slugify", "word_count"]
 
 
 def word_count(text: str) -> int:
-    """Count the words in text."""
-    # Known bug (example issue 01): splits on every non-letter, so
-    # "state-of-the-art" counts as four words and "don't" as two.
-    return len([w for w in re.split(r"[^A-Za-z0-9]+", text) if w])
+    """Count the words in text.
+
+    Hyphens and apostrophes inside a word (e.g. "state-of-the-art",
+    "don't") keep it as a single word. Other punctuation, including an
+    em dash joining two words with no surrounding space ("yes—no"),
+    separates words.
+    """
+    return len(re.findall(r"[A-Za-z0-9]+(?:['-][A-Za-z0-9]+)*", text))
 
 
 def slugify(text: str) -> str:
