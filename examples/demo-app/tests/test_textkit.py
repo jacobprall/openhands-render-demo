@@ -9,5 +9,17 @@ def test_word_count_empty():
     assert word_count("   ") == 0
 
 
+def test_word_count_hyphenated():
+    assert word_count("state-of-the-art") == 1
+
+
+def test_word_count_contraction():
+    assert word_count("don't") == 1
+
+
+def test_word_count_em_dash():
+    assert word_count("yes—no") == 2
+
+
 def test_slugify():
     assert slugify("Hello, World!") == "hello-world"
