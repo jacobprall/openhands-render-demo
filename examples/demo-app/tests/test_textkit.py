@@ -23,3 +23,11 @@ def test_word_count_em_dash():
 
 def test_slugify():
     assert slugify("Hello, World!") == "hello-world"
+
+
+def test_slugify_transliterates_accents():
+    assert slugify("Crème brûlée") == "creme-brulee"
+
+
+def test_slugify_drops_untransliterable_characters():
+    assert slugify("日本語 café") == "cafe"
